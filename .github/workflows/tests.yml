@@ -7,7 +7,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout code
@@ -16,8 +16,8 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          # 3.12.16 breaks ligo-segments 1.4.0 C-extension build; 3.12.13 is oldest available on ubuntu-latest
-          python-version: "3.12.13"
+          # ligo-segments 1.4.0 C extension doesn't compile with ubuntu-26.04's gcc; pinned to 24.04 + 3.12.12
+          python-version: "3.12.12"
 
       - name: Install PDM
         run: |
