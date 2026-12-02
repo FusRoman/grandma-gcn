@@ -13,17 +13,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Extract Python version from pyproject.toml
-        id: get-python-version
-        run: |
-          PYTHON_VERSION=$(grep '^requires-python' pyproject.toml | grep -oP '[0-9]+\.[0-9]+')
-          echo "Python version found: $PYTHON_VERSION"
-          echo "python-version=$PYTHON_VERSION" >> $GITHUB_OUTPUT
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: ${{ steps.get-python-version.outputs.python-version }}
+          # Pinned to 3.12.7: newer 3.12.x patches break ligo-segments 1.4.0 C-extension build
+          python-version: "3.12.7"
 
       - name: Install PDM
         run: |
