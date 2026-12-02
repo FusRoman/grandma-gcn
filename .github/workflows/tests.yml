@@ -16,8 +16,8 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          # Pinned to 3.12.7: newer 3.12.x patches break ligo-segments 1.4.0 C-extension build
-          python-version: "3.12.7"
+          # 3.12.16 breaks ligo-segments 1.4.0 C-extension build; 3.12.13 is oldest available on ubuntu-latest
+          python-version: "3.12.13"
 
       - name: Install PDM
         run: |
