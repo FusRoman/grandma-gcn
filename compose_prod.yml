@@ -118,7 +118,7 @@ services:
   # Nginx dynamic reverse proxy
   nginx-proxy:
     container_name: ${NGINX_PROXY_NAME}
-    image: jwilder/nginx-proxy:latest
+    image: nginxproxy/nginx-proxy:1.11.8
     ports:
       - "80:80"
       - "443:443"
@@ -131,7 +131,7 @@ services:
   # Let's Encrypt companion for automatic TLS certificate generation
   nginx-proxy-acme:
     container_name: nginx-proxy-acme-grandma
-    image: nginxproxy/acme-companion:latest
+    image: nginxproxy/acme-companion:2.8.3
     depends_on:
       - nginx-proxy
     environment:
